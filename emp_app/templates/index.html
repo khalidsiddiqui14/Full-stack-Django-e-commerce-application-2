@@ -1,0 +1,244 @@
+{% extends "base.html" %}
+{% block title %}Employee Management System{% endblock %}
+{% block content %}
+
+<style>
+
+/* ===== LOADING SCREEN ===== */
+#loader {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+    color: #4aa3ff;
+    font-size: 26px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    animation: fadeOut 1.1s ease forwards;
+    animation-delay: 1.4s;
+}
+
+@keyframes fadeOut {
+    to { opacity: 0; visibility: hidden; }
+}
+
+/* ===== GLOBAL BODY ===== */
+body {
+    margin: 0;
+    background: url("https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1600&q=80")
+    no-repeat center/cover;
+    height: 100vh;
+    background-attachment: fixed;
+    font-family: 'Poppins', sans-serif;
+    color: #fff;
+    opacity: 0;
+    animation: fadeInPage 1.5s ease forwards;
+}
+
+@keyframes fadeInPage {
+    to { opacity: 1; }
+}
+
+/* Overlay */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.47);
+    backdrop-filter: blur(4px);
+    z-index: -1;
+}
+
+/* ===== PROFILE CORNER ===== */
+.profile-box {
+    position: absolute;
+    top: 18px;
+    right: 25px;
+    background: rgba(255,255,255,0.12);
+    padding: 8px 16px;
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.profile-box img {
+    width: 37px;
+    height: 37px;
+    border-radius: 50%;
+    border: 2px solid #4aa3ff;
+}
+
+.profile-name {
+    font-weight: 600;
+    color: #4aa3ff;
+}
+
+/* ===== MAIN HERO BOX ===== */
+.hero-box {
+    width: 80%;
+    max-width: 700px;
+    margin: 110px auto 40px;
+    padding: 42px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.10);
+    border-radius: 20px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0px 0px 25px rgba(255,255,255,0.15);
+    transition: .4s;
+}
+
+.hero-box:hover { transform: scale(1.025); }
+
+/* Heading */
+.welcome-text {
+    font-size: 38px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    line-height: 1.2;
+}
+
+/* ⭐ NAME UPDATED TO YELLOW GLOW ⭐ */
+.username {
+    color: #ffd54a;
+    font-weight: 900;
+    padding: 4px 8px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.08);
+    text-shadow: 0 0 14px rgba(255,210,80,1), 0 0 22px rgba(255,190,30,0.9);
+}
+
+/* Updated tagline */
+.tagline {
+    font-size: 18px;
+    font-weight: 600;
+    color: #5ecbff;
+    margin-bottom: 14px;
+    text-shadow: 0 0 10px rgba(94,203,255,1), 0 0 20px rgba(21,118,255,.8);
+}
+
+/* ===== BUTTON ===== */
+.btn-main {
+    background: linear-gradient(90deg, #4aa3ff, #1f6ed4);
+    padding: 12px 28px;
+    border-radius: 26px;
+    display: inline-block;
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 17px;
+    transition: 0.3s;
+    box-shadow: 0px 0px 16px rgba(80,170,255,0.9);
+    margin-top: 8px;
+}
+
+.btn-main:hover {
+    transform: scale(1.11);
+    box-shadow: 0px 0px 22px rgba(80,170,255,1);
+}
+
+/* ===== FEATURE CARDS ===== */
+.feature-card {
+    padding: 20px;
+    border-radius: 15px;
+    background: rgba(255,255,255,0.90);
+    text-align: center;
+    color: #000;
+    box-shadow: 0 4px 18px rgba(0,0,0,.23);
+    transition: 0.30s;
+}
+
+.feature-card:hover {
+    transform: translateY(-9px) scale(1.03);
+    box-shadow: 0 0 26px rgba(80,170,255,.55);
+}
+
+.feature-icon {
+    font-size: 42px;
+    color: #1f6ed4;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    margin-top: 15px;
+    padding-bottom: 10px;
+    opacity: .8;
+    font-size: 14px;
+}
+
+</style>
+
+
+<!-- LOADER -->
+<div id="loader">Loading...</div>
+
+
+<!-- PROFILE -->
+<div class="profile-box">
+    <img src="https://i.ibb.co/W3Y1s8b/profile.png" alt="User">
+    <span class="profile-name">Khalid</span>
+</div>
+
+
+<!-- MAIN -->
+<div class="container">
+
+    <div class="hero-box">
+        <h1 class="welcome-text">
+            Welcome <span class="username">Khalid Siddiqui</span> 👋
+        </h1>
+
+        <p class="tagline">Employee Management System</p>
+
+        <a href="{% url 'all_emp' %}" class="btn-main">🚀 Open Dashboard</a>
+    </div>
+
+
+    <div class="row text-center g-4 mt-3 pb-5">
+
+        <div class="col-md-4">
+            <a href="{% url 'add_emp' %}" style="text-decoration:none;">
+                <div class="feature-card">
+                    <i class="bi bi-person-plus feature-icon"></i>
+                    <h4 class="mt-2">Add Employee</h4>
+                    <p>Add new employees quickly.</p>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-4">
+            <a href="{% url 'all_emp' %}" style="text-decoration:none;">
+                <div class="feature-card">
+                    <i class="bi bi-people feature-icon"></i>
+                    <h4 class="mt-2">View Records</h4>
+                    <p>Manage all employee data in one place.</p>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-4">
+            <a href="{% url 'filter_emp' %}" style="text-decoration:none;">
+                <div class="feature-card">
+                    <i class="bi bi-funnel feature-icon"></i>
+                    <h4 class="mt-2">Filter Employees</h4>
+                    <p>Search by department or role.</p>
+                </div>
+            </a>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        © 2025 • Built by <b style="color:#4aa3ff;">Mohammad Khalid Siddiqui</b>
+    </div>
+
+</div>
+
+{% endblock %}

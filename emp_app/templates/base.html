@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Employee System{% endblock %}</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        /* ===== Global Background ===== */
+        body {
+            margin: 0;
+            background: url("https://images.unsplash.com/photo-1521791055366-0d553872125f?auto=format&fit=crop&w=1500&q=80") no-repeat center center fixed;
+            background-size: cover;
+            font-family: "Poppins", sans-serif;
+            color: white;
+            animation: fadeIn 1.2s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0;}
+            to {opacity: 1;}
+        }
+
+        /* ===== Dark Blur Overlay ===== */
+        .overlay {
+            min-height: 100vh;
+            background: rgba(0,0,0,0.55);
+            backdrop-filter: blur(6px);
+            padding-bottom: 10px;
+        }
+
+        /* ===== Navbar Styling (Compact) ===== */
+        .navbar {
+            background: rgba(0,0,0,0.45) !important;
+            backdrop-filter: blur(10px);
+            padding: 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.25);
+            box-shadow: 0px 0px 25px rgba(80,170,255,0.25);
+            margin-bottom: 8px;
+        }
+
+        .navbar-brand {
+            color: #ffd54a !important;
+            font-weight: 700;
+            font-size: 20px;
+        }
+
+        .nav-link {
+            color: #5ecbff !important;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        .nav-link:hover {
+            text-shadow: 0 0 10px #4aa3ff;
+        }
+
+        /* ===== Page Content Compact ===== */
+        .content-box {
+            max-width: 950px;
+            margin: 15px auto;
+            padding: 18px;
+            background: rgba(255,255,255,0.10);
+            backdrop-filter: blur(12px);
+            border-radius: 12px;
+            box-shadow: 0 0 15px rgba(255,255,255,0.08);
+        }
+
+        /* ===== Footer ===== */
+        footer {
+            text-align: center;
+            color: #7cc6ff;
+            font-size: 13px;
+            margin-top: 10px;
+            padding-bottom: 5px;
+            opacity: 0.7;
+        }
+
+        footer b {
+            color: #ffd54a;
+        }
+    </style>
+</head>
+
+
+<body>
+<div class="overlay">
+
+<!-- 🧭 NAVBAR -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="{% url 'index' %}">EMS ⚡</a>
+
+    <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="{% url 'index' %}">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'all_emp' %}">All Employees</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'add_emp' %}">Add Employee</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'remove_emp' %}">Remove Employee</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'filter_emp' %}">Filter Employee</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+<!-- 📌 PAGE CONTENT -->
+<div class="content-box">
+    {% block content %}{% endblock %}
+</div>
+
+
+<!-- 🦶 FOOTER -->
+<footer>
+    © 2025 • Built with ❤️ by <b>Khalid Siddiqui</b>
+</footer>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+{% block title %}All Employees{% endblock %}
+{% block content %}
+
+<style>
+.employee-box {
+    background: rgba(255,255,255,0.10);
+    backdrop-filter: blur(12px);
+    padding: 35px;
+    border-radius: 22px;
+    box-shadow: 0 0 28px rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.22);
+    transition: .4s;
+}
+
+.employee-box:hover {
+    transform: scale(1.02);
+}
+
+.heading-glow {
+    font-size: 32px;
+    font-weight: 800;
+    color: #ffd54a;
+    text-align: center;
+    text-shadow: 0 0 18px rgba(255,210,80,1);
+}
+
+.table-premium {
+    background: rgba(255,255,255,0.9);
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.table-premium thead {
+    background: linear-gradient(90deg, #1f6ed4, #4aa3ff);
+    color: white;
+    font-weight: bold;
+}
+
+.table-premium tbody tr:hover {
+    background: rgba(80,170,255,0.18);
+}
+
+.btn-delete {
+    background: linear-gradient(90deg, #ff3e3e, #c20000);
+    border: none;
+    padding: 8px 16px;
+    font-size: 13px;
+    border-radius: 18px;
+    color: white;
+}
+</style>
+
+<div class="container mt-5">
+    <div class="employee-box">
+        <h2 class="heading-glow">📋 All Employee Records</h2>
+
+        <div class="table-responsive mt-4">
+            <table class="table table-premium text-center align-middle">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Dept</th>
+                        <th>Role</th>
+                        <th>Salary</th>
+                        <th>Bonus</th>
+                        <th>Phone</th>
+                        <th>Hire Date</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for emp in emps %}
+                    <tr>
+                        <td>{{ emp.id }}</td>
+                        <td>{{ emp.first_name }} {{ emp.last_name }}</td>
+                        <td>{{ emp.dept.name }}</td>
+                        <td>{{ emp.role.name }}</td>
+                        <td>₹{{ emp.salary }}</td>
+                        <td>{{ emp.bonus }}</td>
+                        <td>{{ emp.phone }}</td>
+                        <td>{{ emp.hire_date }}</td>
+                        <td>
+                            <a href="{% url 'remove_emp_id' emp.id %}" class="btn-delete">❌ Delete</a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="9" class="text-center text-info fw-bold">
+                            No Employees Found
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- ✅ PAGINATION (SAFE) -->
+        {% if emps.has_other_pages %}
+        <nav class="mt-4">
+            <ul class="pagination justify-content-center">
+
+                {% if emps.has_previous %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ emps.previous_page_number }}">Previous</a>
+                </li>
+                {% endif %}
+
+                {% for num in emps.paginator.page_range %}
+                    {% if emps.number == num %}
+                    <li class="page-item active">
+                        <span class="page-link">{{ num }}</span>
+                    </li>
+                    {% else %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+                    </li>
+                    {% endif %}
+                {% endfor %}
+
+                {% if emps.has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ emps.next_page_number }}">Next</a>
+                </li>
+                {% endif %}
+
+            </ul>
+        </nav>
+        {% endif %}
+    </div>
+</div>
+
+{% endblock %}

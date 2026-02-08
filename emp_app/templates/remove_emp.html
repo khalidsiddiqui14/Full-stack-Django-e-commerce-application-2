@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block title %}Remove Employee{% endblock %}
+{% block content %}
+
+<style>
+.remove-box {
+    background: rgba(255, 255, 255, 0.10);
+    backdrop-filter: blur(12px);
+    border-radius: 22px;
+    padding: 40px;
+    box-shadow: 0 0 28px rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.22);
+    transition: .4s;
+}
+
+.remove-box:hover {
+    transform: scale(1.02);
+}
+
+.heading-remove {
+    font-size: 32px;
+    font-weight: 800;
+    text-align: center;
+    color: #ff6b6b;
+    text-shadow: 0 0 18px rgba(255,100,100,1);
+}
+
+.sub-text {
+    text-align: center;
+    color: #5ecbff;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.btn-delete {
+    background: linear-gradient(90deg, #ff3e3e, #c20000);
+    padding: 12px 25px;
+    border: none;
+    color: white;
+    font-weight: bold;
+    border-radius: 25px;
+    transition: .3s;
+    box-shadow: 0px 0px 22px rgba(255,80,80,.8);
+}
+
+.btn-delete:hover {
+    transform: scale(1.12);
+    box-shadow: 0px 0px 30px rgba(255,50,50,1);
+}
+
+.dropdown-menu {
+    background: rgba(255,255,255,0.9);
+    border-radius: 10px;
+    backdrop-filter: blur(10px);
+}
+
+.dropdown-item {
+    transition: .2s;
+    font-weight: 600;
+}
+
+.dropdown-item:hover {
+    background: rgba(255,50,50,0.18);
+    border-radius: 8px;
+}
+
+.empty-text {
+    color: gray;
+}
+</style>
+
+
+<div class="container mt-5">
+    <div class="remove-box mx-auto" style="max-width:650px;">
+
+        <h2 class="heading-remove">🗑 Remove Employee</h2>
+        <p class="sub-text">Select an employee from the dropdown to delete permanently.</p>
+
+        <div class="text-center mt-3">
+            <div class="dropdown">
+                <button class="btn-delete dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                    Select Employee
+                </button>
+
+                <ul class="dropdown-menu text-center">
+                    {% for emp in emps %}
+                    <li>
+                        <a class="dropdown-item" href="{% url 'remove_emp_id' emp.id %}">
+                            ❌ {{ emp.first_name }} {{ emp.last_name }}
+                        </a>
+                    </li>
+                    {% empty %}
+                    <li><span class="dropdown-item empty-text">No employees found</span></li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}
